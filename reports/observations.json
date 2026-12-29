@@ -1,0 +1,432 @@
+{
+  "anchors": {
+    "dns": [
+      [
+        1782863880,
+        1782863889
+      ],
+      [
+        1782863890,
+        1782863900
+      ],
+      [
+        1782863900,
+        1782863909
+      ],
+      [
+        1782863910,
+        1782863918
+      ],
+      [
+        1782863920,
+        1782863954
+      ]
+    ],
+    "endpoint": [
+      [
+        1782863880,
+        1782863874
+      ],
+      [
+        1782863890,
+        1782863885
+      ],
+      [
+        1782863900,
+        1782863894
+      ],
+      [
+        1782863910,
+        1782863903
+      ],
+      [
+        1782863920,
+        1782863939
+      ]
+    ],
+    "application": [
+      [
+        1782863880,
+        1782863883
+      ],
+      [
+        1782863890,
+        1782863894
+      ],
+      [
+        1782863900,
+        1782863903
+      ],
+      [
+        1782863910,
+        1782863912
+      ],
+      [
+        1782863920,
+        1782863948
+      ]
+    ]
+  },
+  "events": [
+    {
+      "id": "E00",
+      "source": "dns",
+      "recorded": 1782864009,
+      "detail": "portal"
+    },
+    {
+      "id": "E01",
+      "source": "endpoint",
+      "recorded": 1782863997,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E02",
+      "source": "application",
+      "recorded": 1782864009,
+      "detail": "session created"
+    },
+    {
+      "id": "E03",
+      "source": "dns",
+      "recorded": 1782864018,
+      "detail": "files"
+    },
+    {
+      "id": "E04",
+      "source": "application",
+      "recorded": 1782864015,
+      "detail": "document opened"
+    },
+    {
+      "id": "E05",
+      "source": "endpoint",
+      "recorded": 1782864009,
+      "detail": "document saved"
+    },
+    {
+      "id": "E06",
+      "source": "dns",
+      "recorded": 1782864034,
+      "detail": "portal"
+    },
+    {
+      "id": "E07",
+      "source": "endpoint",
+      "recorded": 1782864022,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E08",
+      "source": "application",
+      "recorded": 1782864034,
+      "detail": "session created"
+    },
+    {
+      "id": "E09",
+      "source": "dns",
+      "recorded": 1782864043,
+      "detail": "files"
+    },
+    {
+      "id": "E10",
+      "source": "application",
+      "recorded": 1782864040,
+      "detail": "document opened"
+    },
+    {
+      "id": "E11",
+      "source": "endpoint",
+      "recorded": 1782864034,
+      "detail": "document saved"
+    },
+    {
+      "id": "E12",
+      "source": "dns",
+      "recorded": 1782864059,
+      "detail": "portal"
+    },
+    {
+      "id": "E13",
+      "source": "endpoint",
+      "recorded": 1782864047,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E14",
+      "source": "application",
+      "recorded": 1782864059,
+      "detail": "session created"
+    },
+    {
+      "id": "E15",
+      "source": "dns",
+      "recorded": 1782864068,
+      "detail": "files"
+    },
+    {
+      "id": "E16",
+      "source": "application",
+      "recorded": 1782864065,
+      "detail": "document opened"
+    },
+    {
+      "id": "E17",
+      "source": "endpoint",
+      "recorded": 1782864059,
+      "detail": "document saved"
+    },
+    {
+      "id": "E18",
+      "source": "dns",
+      "recorded": 1782864084,
+      "detail": "portal"
+    },
+    {
+      "id": "E19",
+      "source": "endpoint",
+      "recorded": 1782864072,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E20",
+      "source": "application",
+      "recorded": 1782864084,
+      "detail": "session created"
+    },
+    {
+      "id": "E21",
+      "source": "dns",
+      "recorded": 1782864093,
+      "detail": "files"
+    },
+    {
+      "id": "E22",
+      "source": "application",
+      "recorded": 1782864090,
+      "detail": "document opened"
+    },
+    {
+      "id": "E23",
+      "source": "endpoint",
+      "recorded": 1782864084,
+      "detail": "document saved"
+    },
+    {
+      "id": "E24",
+      "source": "dns",
+      "recorded": 1782864109,
+      "detail": "portal"
+    },
+    {
+      "id": "E25",
+      "source": "endpoint",
+      "recorded": 1782864097,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E26",
+      "source": "application",
+      "recorded": 1782864109,
+      "detail": "session created"
+    },
+    {
+      "id": "E27",
+      "source": "dns",
+      "recorded": 1782864118,
+      "detail": "files"
+    },
+    {
+      "id": "E28",
+      "source": "application",
+      "recorded": 1782864115,
+      "detail": "document opened"
+    },
+    {
+      "id": "E29",
+      "source": "endpoint",
+      "recorded": 1782864109,
+      "detail": "document saved"
+    },
+    {
+      "id": "E30",
+      "source": "dns",
+      "recorded": 1782864134,
+      "detail": "portal"
+    },
+    {
+      "id": "E31",
+      "source": "endpoint",
+      "recorded": 1782864122,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E32",
+      "source": "application",
+      "recorded": 1782864134,
+      "detail": "session created"
+    },
+    {
+      "id": "E33",
+      "source": "dns",
+      "recorded": 1782864143,
+      "detail": "files"
+    },
+    {
+      "id": "E34",
+      "source": "application",
+      "recorded": 1782864140,
+      "detail": "document opened"
+    },
+    {
+      "id": "E35",
+      "source": "endpoint",
+      "recorded": 1782864134,
+      "detail": "document saved"
+    },
+    {
+      "id": "E36",
+      "source": "dns",
+      "recorded": 1782864159,
+      "detail": "portal"
+    },
+    {
+      "id": "E37",
+      "source": "endpoint",
+      "recorded": 1782864147,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E38",
+      "source": "application",
+      "recorded": 1782864159,
+      "detail": "session created"
+    },
+    {
+      "id": "E39",
+      "source": "dns",
+      "recorded": 1782864168,
+      "detail": "files"
+    },
+    {
+      "id": "E40",
+      "source": "application",
+      "recorded": 1782864165,
+      "detail": "document opened"
+    },
+    {
+      "id": "E41",
+      "source": "endpoint",
+      "recorded": 1782864159,
+      "detail": "document saved"
+    },
+    {
+      "id": "E42",
+      "source": "dns",
+      "recorded": 1782864184,
+      "detail": "portal"
+    },
+    {
+      "id": "E43",
+      "source": "endpoint",
+      "recorded": 1782864172,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E44",
+      "source": "application",
+      "recorded": 1782864184,
+      "detail": "session created"
+    },
+    {
+      "id": "E45",
+      "source": "dns",
+      "recorded": 1782864193,
+      "detail": "files"
+    },
+    {
+      "id": "E46",
+      "source": "application",
+      "recorded": 1782864190,
+      "detail": "document opened"
+    },
+    {
+      "id": "E47",
+      "source": "endpoint",
+      "recorded": 1782864184,
+      "detail": "document saved"
+    },
+    {
+      "id": "E48",
+      "source": "dns",
+      "recorded": 1782864209,
+      "detail": "portal"
+    },
+    {
+      "id": "E49",
+      "source": "endpoint",
+      "recorded": 1782864197,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E50",
+      "source": "application",
+      "recorded": 1782864209,
+      "detail": "session created"
+    },
+    {
+      "id": "E51",
+      "source": "dns",
+      "recorded": 1782864218,
+      "detail": "files"
+    },
+    {
+      "id": "E52",
+      "source": "application",
+      "recorded": 1782864215,
+      "detail": "document opened"
+    },
+    {
+      "id": "E53",
+      "source": "endpoint",
+      "recorded": 1782864209,
+      "detail": "document saved"
+    },
+    {
+      "id": "E54",
+      "source": "dns",
+      "recorded": 1782864234,
+      "detail": "portal"
+    },
+    {
+      "id": "E55",
+      "source": "endpoint",
+      "recorded": 1782864222,
+      "detail": "browser opened"
+    },
+    {
+      "id": "E56",
+      "source": "application",
+      "recorded": 1782864234,
+      "detail": "session created"
+    },
+    {
+      "id": "E57",
+      "source": "dns",
+      "recorded": 1782864243,
+      "detail": "files"
+    },
+    {
+      "id": "E58",
+      "source": "application",
+      "recorded": 1782864240,
+      "detail": "document opened"
+    },
+    {
+      "id": "E59",
+      "source": "endpoint",
+      "recorded": 1782864234,
+      "detail": "document saved"
+    }
+  ]
+}

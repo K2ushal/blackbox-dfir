@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Experiment report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192c38;background:#f4f6f6;font:15px/1.5 system-ui,sans-serif}
+header{background:#142738;color:white;padding:18px max(5%,calc((100% - 1170px)/2));font-size:19px;font-weight:700}
+header,section,.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+main{margin:30px auto;width:min(90%,1170px)}
+small{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:var(--accent)}
+header small{color:#d2e7ed}h1{font-size:clamp(26px,3vw,41px);line-height:1.12;letter-spacing:-.04em;margin:10px 0;max-width:900px}
+p{color:#485d69;max-width:890px}section{margin:23px 0}
+section div,article,aside{background:white;border-radius:12px;border:1px solid #dce3e8;overflow:hidden}
+section div{flex:1;padding:16px 20px;font-size:14px;min-width:170px}
+section b{display:block;font-size:28px;color:var(--accent);font-variant-numeric:tabular-nums}
+h2{margin:0;font-size:19px}.toolbar{padding:16px}
+input,button{padding:9px 12px;border:1px solid #c5d0db;border-radius:7px;background:white;font:inherit;color:inherit;max-width:100%}
+button{cursor:pointer;color:var(--accent);font-weight:650}button:hover,button[aria-pressed=true]{background:var(--accent);color:white}
+.wrap{overflow:auto;max-height:390px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 16px;border-bottom:1px solid #e1e8ec}th{background:#e9eff3;position:sticky;top:0;font-size:13px}
+td:first-child{white-space:nowrap}tr.selected{background:#f2f7fb}
+aside{margin-top:16px;padding:20px;border-left:5px solid var(--accent)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;max-height:320px;overflow:auto}
+footer{padding:18px 0 30px;color:#506573}
+@media(max-width:650px){section div{min-width:42%;padding:10px;font-size:12px}th,td{padding:7px}section b{font-size:23px}input{width:100%}}
+</style>
+<header><span id="brand"></span><small>Local study &nbsp; / &nbsp; Synthetic data</small></header>
+<main><small id="tag"></small><h1 id="question"></h1><p id="intro"></p>
+<section></section>
+<article><div class="toolbar"><h2>Evidence</h2><input type="search" placeholder="Filter rows" aria-label="Filter rows"><button id="download">Save JSON ↓</button></div>
+<div class="wrap"><table><thead><tr></tr></thead><tbody></tbody></table></div></article>
+<aside aria-live="polite"><h2 id="name"></h2><pre></pre></aside>
+<footer id="note"></footer></main>
+<script type="application/json" id="report">{
+  "title": "BlackBox DFIR",
+  "tag": "02 · Timeline reconstruction",
+  "accent": "#3253a4",
+  "question": "Can a perfectly ordered timeline still be incomplete?",
+  "intro": "Compare random record loss with a continuous blackout. Each row averages 30 seeded runs. Select a row for the raw and corrected UTC timeline from seed zero.",
+  "metrics": [
+    [
+      "Reference events",
+      60
+    ],
+    [
+      "Experiments",
+      240
+    ],
+    [
+      "DNS packets",
+      20
+    ],
+    [
+      "Pairs retained at 50% loss",
+      "24.6%"
+    ]
+  ],
+  "headings": [
+    "Condition",
+    "Loss",
+    "Observed",
+    "Raw order",
+    "Fixed order",
+    "All pairs",
+    "Complete sessions"
+  ],
+  "rows": [
+    [
+      "Random loss",
+      "0%",
+      "60/60",
+      "97.2%",
+      "100.0%",
+      "100.0%",
+      "10.00/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:00  dns · portal",
+          "23:59:57 → 00:00:03  endpoint · browser opened",
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:09 → 00:00:15  endpoint · document saved",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:22 → 00:00:28  endpoint · browser opened",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:59 → 00:00:50  dns · portal",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:24 → 00:01:30  endpoint · document saved",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:01:58 → 00:01:49  dns · files",
+          "00:01:55 → 00:01:52  application · document opened",
+          "00:01:49 → 00:01:55  endpoint · document saved",
+          "00:02:14 → 00:02:05  dns · portal",
+          "00:02:02 → 00:02:08  endpoint · browser opened",
+          "00:02:14 → 00:02:11  application · session created",
+          "00:02:23 → 00:02:14  dns · files",
+          "00:02:20 → 00:02:17  application · document opened",
+          "00:02:14 → 00:02:20  endpoint · document saved",
+          "00:02:39 → 00:02:30  dns · portal",
+          "00:02:27 → 00:02:33  endpoint · browser opened",
+          "00:02:39 → 00:02:36  application · session created",
+          "00:02:48 → 00:02:39  dns · files",
+          "00:02:45 → 00:02:42  application · document opened",
+          "00:02:39 → 00:02:45  endpoint · document saved",
+          "00:03:04 → 00:02:55  dns · portal",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:04 → 00:03:01  application · session created",
+          "00:03:13 → 00:03:04  dns · files",
+          "00:03:10 → 00:03:07  application · document opened",
+          "00:03:04 → 00:03:10  endpoint · document saved",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:29 → 00:03:26  application · session created",
+          "00:03:38 → 00:03:29  dns · files",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved",
+          "00:03:54 → 00:03:45  dns · portal",
+          "00:03:42 → 00:03:48  endpoint · browser opened",
+          "00:03:54 → 00:03:51  application · session created",
+          "00:04:03 → 00:03:54  dns · files",
+          "00:04:00 → 00:03:57  application · document opened",
+          "00:03:54 → 00:04:00  endpoint · document saved"
+        ],
+        "raw_order_range_pct": [
+          97.18,
+          97.18
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Random loss",
+      "10%",
+      "54/60",
+      "97.2%",
+      "100.0%",
+      "80.8%",
+      "5.10/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:00  dns · portal",
+          "23:59:57 → 00:00:03  endpoint · browser opened",
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:09 → 00:00:15  endpoint · document saved",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:22 → 00:00:28  endpoint · browser opened",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:24 → 00:01:30  endpoint · document saved",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:01:58 → 00:01:49  dns · files",
+          "00:01:55 → 00:01:52  application · document opened",
+          "00:02:14 → 00:02:05  dns · portal",
+          "00:02:02 → 00:02:08  endpoint · browser opened",
+          "00:02:14 → 00:02:11  application · session created",
+          "00:02:20 → 00:02:17  application · document opened",
+          "00:02:14 → 00:02:20  endpoint · document saved",
+          "00:02:27 → 00:02:33  endpoint · browser opened",
+          "00:02:39 → 00:02:36  application · session created",
+          "00:02:48 → 00:02:39  dns · files",
+          "00:02:45 → 00:02:42  application · document opened",
+          "00:02:39 → 00:02:45  endpoint · document saved",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:13 → 00:03:04  dns · files",
+          "00:03:10 → 00:03:07  application · document opened",
+          "00:03:04 → 00:03:10  endpoint · document saved",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:29 → 00:03:26  application · session created",
+          "00:03:38 → 00:03:29  dns · files",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved",
+          "00:03:54 → 00:03:45  dns · portal",
+          "00:03:42 → 00:03:48  endpoint · browser opened",
+          "00:03:54 → 00:03:51  application · session created",
+          "00:04:03 → 00:03:54  dns · files",
+          "00:04:00 → 00:03:57  application · document opened",
+          "00:03:54 → 00:04:00  endpoint · document saved"
+        ],
+        "raw_order_range_pct": [
+          97.06,
+          97.34
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Random loss",
+      "30%",
+      "42/60",
+      "97.2%",
+      "100.0%",
+      "48.6%",
+      "1.10/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:02:14 → 00:02:05  dns · portal",
+          "00:02:02 → 00:02:08  endpoint · browser opened",
+          "00:02:14 → 00:02:11  application · session created",
+          "00:02:20 → 00:02:17  application · document opened",
+          "00:02:14 → 00:02:20  endpoint · document saved",
+          "00:02:27 → 00:02:33  endpoint · browser opened",
+          "00:02:39 → 00:02:36  application · session created",
+          "00:02:48 → 00:02:39  dns · files",
+          "00:02:45 → 00:02:42  application · document opened",
+          "00:02:39 → 00:02:45  endpoint · document saved",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:13 → 00:03:04  dns · files",
+          "00:03:10 → 00:03:07  application · document opened",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:38 → 00:03:29  dns · files",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved",
+          "00:03:54 → 00:03:45  dns · portal",
+          "00:03:54 → 00:03:51  application · session created",
+          "00:04:03 → 00:03:54  dns · files"
+        ],
+        "raw_order_range_pct": [
+          96.63,
+          97.79
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Random loss",
+      "50%",
+      "30/60",
+      "97.2%",
+      "100.0%",
+      "24.6%",
+      "0.10/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:02:14 → 00:02:05  dns · portal",
+          "00:02:02 → 00:02:08  endpoint · browser opened",
+          "00:02:14 → 00:02:11  application · session created",
+          "00:02:20 → 00:02:17  application · document opened",
+          "00:02:27 → 00:02:33  endpoint · browser opened",
+          "00:02:48 → 00:02:39  dns · files",
+          "00:02:45 → 00:02:42  application · document opened",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved",
+          "00:03:54 → 00:03:45  dns · portal",
+          "00:03:54 → 00:03:51  application · session created",
+          "00:04:03 → 00:03:54  dns · files"
+        ],
+        "raw_order_range_pct": [
+          96.32,
+          98.85
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Blackout",
+      "0%",
+      "60/60",
+      "97.2%",
+      "100.0%",
+      "100.0%",
+      "10.00/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:00  dns · portal",
+          "23:59:57 → 00:00:03  endpoint · browser opened",
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:09 → 00:00:15  endpoint · document saved",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:22 → 00:00:28  endpoint · browser opened",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:59 → 00:00:50  dns · portal",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:24 → 00:01:30  endpoint · document saved",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:01:58 → 00:01:49  dns · files",
+          "00:01:55 → 00:01:52  application · document opened",
+          "00:01:49 → 00:01:55  endpoint · document saved",
+          "00:02:14 → 00:02:05  dns · portal",
+          "00:02:02 → 00:02:08  endpoint · browser opened",
+          "00:02:14 → 00:02:11  application · session created",
+          "00:02:23 → 00:02:14  dns · files",
+          "00:02:20 → 00:02:17  application · document opened",
+          "00:02:14 → 00:02:20  endpoint · document saved",
+          "00:02:39 → 00:02:30  dns · portal",
+          "00:02:27 → 00:02:33  endpoint · browser opened",
+          "00:02:39 → 00:02:36  application · session created",
+          "00:02:48 → 00:02:39  dns · files",
+          "00:02:45 → 00:02:42  application · document opened",
+          "00:02:39 → 00:02:45  endpoint · document saved",
+          "00:03:04 → 00:02:55  dns · portal",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:04 → 00:03:01  application · session created",
+          "00:03:13 → 00:03:04  dns · files",
+          "00:03:10 → 00:03:07  application · document opened",
+          "00:03:04 → 00:03:10  endpoint · document saved",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:29 → 00:03:26  application · session created",
+          "00:03:38 → 00:03:29  dns · files",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved",
+          "00:03:54 → 00:03:45  dns · portal",
+          "00:03:42 → 00:03:48  endpoint · browser opened",
+          "00:03:54 → 00:03:51  application · session created",
+          "00:04:03 → 00:03:54  dns · files",
+          "00:04:00 → 00:03:57  application · document opened",
+          "00:03:54 → 00:04:00  endpoint · document saved"
+        ],
+        "raw_order_range_pct": [
+          97.18,
+          97.18
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Blackout",
+      "10%",
+      "54/60",
+      "96.9%",
+      "100.0%",
+      "80.8%",
+      "8.20/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:00  dns · portal",
+          "23:59:57 → 00:00:03  endpoint · browser opened",
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:09 → 00:00:15  endpoint · document saved",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:22 → 00:00:28  endpoint · browser opened",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:59 → 00:00:50  dns · portal",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:24 → 00:01:30  endpoint · document saved",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:01:58 → 00:01:49  dns · files",
+          "00:01:55 → 00:01:52  application · document opened",
+          "00:01:49 → 00:01:55  endpoint · document saved",
+          "00:02:14 → 00:02:05  dns · portal",
+          "00:02:02 → 00:02:08  endpoint · browser opened",
+          "00:02:14 → 00:02:11  application · session created",
+          "00:02:23 → 00:02:14  dns · files",
+          "00:02:20 → 00:02:17  application · document opened",
+          "00:02:14 → 00:02:20  endpoint · document saved",
+          "00:02:39 → 00:02:30  dns · portal",
+          "00:02:27 → 00:02:33  endpoint · browser opened",
+          "00:02:39 → 00:02:36  application · session created",
+          "00:02:48 → 00:02:39  dns · files",
+          "00:02:45 → 00:02:42  application · document opened",
+          "00:02:39 → 00:02:45  endpoint · document saved",
+          "00:03:04 → 00:02:55  dns · portal",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:04 → 00:03:01  application · session created",
+          "00:03:13 → 00:03:04  dns · files",
+          "00:03:10 → 00:03:07  application · document opened",
+          "00:03:04 → 00:03:10  endpoint · document saved",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:29 → 00:03:26  application · session created",
+          "00:03:38 → 00:03:29  dns · files",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved"
+        ],
+        "raw_order_range_pct": [
+          96.86,
+          97.0
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Blackout",
+      "30%",
+      "42/60",
+      "96.0%",
+      "100.0%",
+      "48.6%",
+      "6.30/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:00  dns · portal",
+          "23:59:57 → 00:00:03  endpoint · browser opened",
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:09 → 00:00:15  endpoint · document saved",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:22 → 00:00:28  endpoint · browser opened",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:59 → 00:00:50  dns · portal",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:24 → 00:01:30  endpoint · document saved",
+          "00:03:04 → 00:02:55  dns · portal",
+          "00:02:52 → 00:02:58  endpoint · browser opened",
+          "00:03:04 → 00:03:01  application · session created",
+          "00:03:13 → 00:03:04  dns · files",
+          "00:03:10 → 00:03:07  application · document opened",
+          "00:03:04 → 00:03:10  endpoint · document saved",
+          "00:03:29 → 00:03:20  dns · portal",
+          "00:03:17 → 00:03:23  endpoint · browser opened",
+          "00:03:29 → 00:03:26  application · session created",
+          "00:03:38 → 00:03:29  dns · files",
+          "00:03:35 → 00:03:32  application · document opened",
+          "00:03:29 → 00:03:35  endpoint · document saved",
+          "00:03:54 → 00:03:45  dns · portal",
+          "00:03:42 → 00:03:48  endpoint · browser opened",
+          "00:03:54 → 00:03:51  application · session created",
+          "00:04:03 → 00:03:54  dns · files",
+          "00:04:00 → 00:03:57  application · document opened",
+          "00:03:54 → 00:04:00  endpoint · document saved"
+        ],
+        "raw_order_range_pct": [
+          95.93,
+          96.17
+        ],
+        "removed_duplicates": 6
+      }
+    ],
+    [
+      "Blackout",
+      "50%",
+      "30/60",
+      "94.5%",
+      "100.0%",
+      "24.6%",
+      "4.17/10",
+      {
+        "runs": 30,
+        "seed_zero_timeline_utc": [
+          "00:00:09 → 00:00:00  dns · portal",
+          "23:59:57 → 00:00:03  endpoint · browser opened",
+          "00:00:09 → 00:00:06  application · session created",
+          "00:00:18 → 00:00:09  dns · files",
+          "00:00:15 → 00:00:12  application · document opened",
+          "00:00:09 → 00:00:15  endpoint · document saved",
+          "00:00:34 → 00:00:25  dns · portal",
+          "00:00:22 → 00:00:28  endpoint · browser opened",
+          "00:00:34 → 00:00:31  application · session created",
+          "00:00:43 → 00:00:34  dns · files",
+          "00:00:40 → 00:00:37  application · document opened",
+          "00:00:34 → 00:00:40  endpoint · document saved",
+          "00:00:59 → 00:00:50  dns · portal",
+          "00:00:47 → 00:00:53  endpoint · browser opened",
+          "00:00:59 → 00:00:56  application · session created",
+          "00:01:08 → 00:00:59  dns · files",
+          "00:01:05 → 00:01:02  application · document opened",
+          "00:00:59 → 00:01:05  endpoint · document saved",
+          "00:01:24 → 00:01:15  dns · portal",
+          "00:01:12 → 00:01:18  endpoint · browser opened",
+          "00:01:24 → 00:01:21  application · session created",
+          "00:01:33 → 00:01:24  dns · files",
+          "00:01:30 → 00:01:27  application · document opened",
+          "00:01:24 → 00:01:30  endpoint · document saved",
+          "00:01:49 → 00:01:40  dns · portal",
+          "00:01:37 → 00:01:43  endpoint · browser opened",
+          "00:01:49 → 00:01:46  application · session created",
+          "00:04:03 → 00:03:54  dns · files",
+          "00:04:00 → 00:03:57  application · document opened",
+          "00:03:54 → 00:04:00  endpoint · document saved"
+        ],
+        "raw_order_range_pct": [
+          94.25,
+          94.71
+        ],
+        "removed_duplicates": 6
+      }
+    ]
+  ],
+  "note": "Order uses surviving pairs. All pairs counts correctly ordered relationships out of the 1,770 original pairs. Unseen records are never inferred. Constant clock offsets make this an intentionally favourable calibration case."
+}
+</script>
+<script>
+const $=q=>document.querySelector(q), data=JSON.parse($('#report').textContent)
+document.title=$('#brand').textContent=data.title
+document.documentElement.style.setProperty('--accent',data.accent)
+for(const id of ['tag','question','intro','note'])$('#'+id).textContent=data[id]
+function node(p,t,s){const e=document.createElement(t);e.textContent=s;p.append(e);return e}
+for(const [caption,n] of data.metrics){const box=node($('section'),'div','');node(box,'b',n);box.append(caption)}
+for(const name of data.headings)node($('thead tr'),'th',name)
+function render(){
+ $('tbody').replaceChildren()
+ $('pre').textContent=''
+ $('#name').textContent='No matching evidence'
+ let first=true
+ for(const row of data.rows){
+  if(!row.slice(0,-1).join(' ').toLowerCase().includes($('input').value.trim().toLowerCase()))continue
+  const tr=node($('tbody'),'tr','')
+  const button=node(node(tr,'td',''),'button',row[0])
+  for(const v of row.slice(1,-1))node(tr,'td',v)
+  button.setAttribute('aria-label',row.slice(0,3).join(' '))
+  button.onclick=()=>{
+    for(const b of document.querySelectorAll('tbody button')){b.setAttribute('aria-pressed',b===button);b.closest('tr').classList.toggle('selected',b===button)}
+    $('#name').textContent=row.slice(0,3).map((v,i)=>data.headings[i]+' · '+v).join('   /   ')
+    $('pre').textContent=JSON.stringify(row.at(-1),null,2)
+    $('pre').scrollTop=0
+  }
+  if(first){button.click();first=false}
+ }
+}
+$('input').oninput=render
+$('#download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$('#report').textContent],{type:'application/json'}))
+ a.download=data.title+'-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script>
+</html>
