@@ -1,5 +1,9 @@
 # BlackBox DFIR
 
+[Local incident exercise](field-notes.md) · [Recorded evidence and reconciliation](reports/incident.md)
+
+A second experiment records actual local file operations and database outcomes during controlled failures. The timeline study below uses generated events.
+
 **A timeline can be perfectly ordered and still omit three quarters of the original relationships.**
 
 In this synthetic case, a publishing workstation completes ten sessions. Three clocks disagree, six records are repeated and some observations disappear. At 50% loss, calibration orders every surviving pair correctly. Only 435 of the 1,770 original event pairs survive.

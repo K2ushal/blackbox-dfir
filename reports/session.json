@@ -1,0 +1,206 @@
+[
+  {
+    "us": 849,
+    "source": "application",
+    "job": "A",
+    "event": "start"
+  },
+  {
+    "us": 929,
+    "source": "filesystem",
+    "job": "A",
+    "event": "staged"
+  },
+  {
+    "us": 968,
+    "source": "sqlite",
+    "job": "A",
+    "event": "BEGIN"
+  },
+  {
+    "us": 975,
+    "source": "sqlite",
+    "job": "A",
+    "event": "INSERT"
+  },
+  {
+    "us": 1004,
+    "source": "filesystem",
+    "job": "A",
+    "event": "published"
+  },
+  {
+    "us": 1006,
+    "source": "sqlite",
+    "job": "A",
+    "event": "COMMIT"
+  },
+  {
+    "us": 1008,
+    "source": "application",
+    "job": "A",
+    "event": "acknowledged"
+  },
+  {
+    "us": 1009,
+    "source": "application",
+    "job": "B",
+    "event": "start"
+  },
+  {
+    "us": 1043,
+    "source": "filesystem",
+    "job": "B",
+    "event": "staged"
+  },
+  {
+    "us": 1047,
+    "source": "sqlite",
+    "job": "B",
+    "event": "BEGIN"
+  },
+  {
+    "us": 1049,
+    "source": "sqlite",
+    "job": "B",
+    "event": "INSERT"
+  },
+  {
+    "us": 1077,
+    "source": "sqlite",
+    "job": "B",
+    "event": "ROLLBACK"
+  },
+  {
+    "us": 1081,
+    "source": "application",
+    "job": "B",
+    "event": "IntegrityError"
+  },
+  {
+    "us": 1082,
+    "source": "application",
+    "job": "C",
+    "event": "start"
+  },
+  {
+    "us": 1111,
+    "source": "filesystem",
+    "job": "C",
+    "event": "staged"
+  },
+  {
+    "us": 1114,
+    "source": "sqlite",
+    "job": "C",
+    "event": "BEGIN"
+  },
+  {
+    "us": 1116,
+    "source": "sqlite",
+    "job": "C",
+    "event": "INSERT"
+  },
+  {
+    "us": 1131,
+    "source": "filesystem",
+    "job": "C",
+    "event": "published"
+  },
+  {
+    "us": 1133,
+    "source": "sqlite",
+    "job": "C",
+    "event": "ROLLBACK"
+  },
+  {
+    "us": 1138,
+    "source": "application",
+    "job": "C",
+    "event": "RuntimeError"
+  },
+  {
+    "us": 1138,
+    "source": "application",
+    "job": "D",
+    "event": "start"
+  },
+  {
+    "us": 1163,
+    "source": "filesystem",
+    "job": "D",
+    "event": "staged"
+  },
+  {
+    "us": 1165,
+    "source": "sqlite",
+    "job": "D",
+    "event": "BEGIN"
+  },
+  {
+    "us": 1167,
+    "source": "sqlite",
+    "job": "D",
+    "event": "INSERT"
+  },
+  {
+    "us": 1171,
+    "source": "sqlite",
+    "job": "D",
+    "event": "COMMIT"
+  },
+  {
+    "us": 1173,
+    "source": "application",
+    "job": "D",
+    "event": "acknowledged"
+  },
+  {
+    "us": 1194,
+    "source": "db inventory",
+    "job": "A",
+    "event": "row present"
+  },
+  {
+    "us": 1516,
+    "source": "file inventory",
+    "job": "A",
+    "event": "file present"
+  },
+  {
+    "us": 1518,
+    "source": "db inventory",
+    "job": "B",
+    "event": "row absent"
+  },
+  {
+    "us": 1542,
+    "source": "file inventory",
+    "job": "B",
+    "event": "file absent"
+  },
+  {
+    "us": 1542,
+    "source": "db inventory",
+    "job": "C",
+    "event": "row absent"
+  },
+  {
+    "us": 1551,
+    "source": "file inventory",
+    "job": "C",
+    "event": "file present"
+  },
+  {
+    "us": 1552,
+    "source": "db inventory",
+    "job": "D",
+    "event": "row present"
+  },
+  {
+    "us": 1631,
+    "source": "file inventory",
+    "job": "D",
+    "event": "file absent"
+  }
+]
